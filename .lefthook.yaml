@@ -27,6 +27,9 @@ pre-commit:
             run: pixi {run} rumdl check --fix {staged_files}
           - name: yamlfmt
             glob: "*.{yml,yaml}"
+            exclude:
+              - tests/cassettes/**
+              - tests/data/**
             run: pixi {run} yamlfmt {staged_files}
           - name: tombi
             glob: "*.toml"
